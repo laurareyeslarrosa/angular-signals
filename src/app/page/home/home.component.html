@@ -1,0 +1,19 @@
+<!-- Inicio Contador con signals -->
+<section class="home">
+  <h2>Contador con signals</h2>
+  <div id="counter">
+    <p id="counter-output">
+      Valor actual contador: <strong>{{ counter() }}</strong>
+    </p>
+    <div id="counter-btns">
+      <button (click)="increment()">Sumar</button>
+      <button (click)="decrement()">Restar</button>
+    </div>
+  </div>
+
+  <h2>Log de acciones</h2>
+  <ol>
+    <li *ngFor="let action of actions()">{{ action }}</li>
+  </ol>
+</section>
+<!-- Fin Contador con signals -->
