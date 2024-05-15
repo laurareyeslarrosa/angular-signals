@@ -24,4 +24,9 @@ export class BasicConceptsComponent {
     this.counter--;
     this.actions.push('DECREMENTO');
   }
+
+  reset() {
+    this.counter = 0;
+    this.actions = [];
+  }
 }

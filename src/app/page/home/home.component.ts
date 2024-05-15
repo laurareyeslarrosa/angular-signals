@@ -1,6 +1,5 @@
 import { Component, signal, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-home',
@@ -15,7 +14,10 @@ export class HomeComponent {
   doubleCounter = computed(() => this.counter() * 2);
 
   constructor() {
-    effect(() => console.log(this.counter()));
+    effect(() => {
+      console.log('counter: ', this.counter());
+      console.log('double counter: ', this.doubleCounter());
+    });
   }
 
   increment() {
@@ -26,5 +28,10 @@ export class HomeComponent {
   decrement() {
     this.counter.update((oldCounter) => oldCounter - 1);
     this.actions.update((oldActions) => [...oldActions, 'DECREMENTO']);
+  }
+
+  reset() {
+    this.counter.set(0);
+    this.actions.set([]);
   }
 }
